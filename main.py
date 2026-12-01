@@ -148,7 +148,7 @@ while True:
             continue
 
     elif choice == "3":
-        print("\n========== ADD STUDENT ==========\n")
+        print("\n ADD STUDENT \n")
 
         name = input("📑 Enter Name: ").strip()
 
@@ -318,7 +318,7 @@ while True:
         else:
             subject_marks = np.array(subject_marks)
 
-            print("\n===== SUBJECT STATISTICS =====")
+            print("\n SUBJECT STATISTICS ")
             print("Subject :", subject_name)
             print("Students :", len(subject_marks))
             print("Average :", np.mean(subject_marks))
@@ -330,7 +330,7 @@ while True:
             print("❌ No students available.")
             continue
 
-        print("\n===== GRAPH MENU =====")
+        print("\n GRAPH MENU ")
         print("1. Bar Chart (Students vs Marks)")
         print("2. Pie Chart (Grade Distribution)")
         print("3. Histogram (Marks)")
@@ -385,7 +385,6 @@ while True:
         print("7. Back")
 
         sort_choice = input("Enter your choice: ")
-
         if sort_choice == "1":
 
             sorted_students = sorted(
@@ -393,7 +392,7 @@ while True:
                 key=lambda student: student["name"].lower()
             )
 
-            print("\n===== STUDENTS SORTED BY NAME =====")
+            print("\n STUDENTS SORTED BY NAME ")
 
             for student in sorted_students:
                 print(
@@ -416,7 +415,7 @@ while True:
                 reverse=True
             )
 
-            print("\n===== HIGHEST MARKS FIRST =====")
+            print("\n HIGHEST MARKS FIRST ")
 
             for student in sorted_students:
                 print(
@@ -430,16 +429,12 @@ while True:
                     "|",
                     student["grade"]
                 )
-
         elif sort_choice == "3":
-
             sorted_students = sorted(
                 students,
                 key=lambda student: float(student["marks"])
             )
-
-            print("\n===== LOWEST MARKS FIRST =====")
-
+            print("\n LOWEST MARKS FIRST")
             for student in sorted_students:
                 print(
                     student["rollno"],
@@ -452,16 +447,12 @@ while True:
                     "|",
                     student["grade"]
                 )
-
         elif sort_choice == "4":
-
             sorted_students = sorted(
                 students,
                 key=lambda student: student["rollno"]
             )
-
-            print("\n===== STUDENTS SORTED BY ROLL NUMBER =====")
-
+            print("\n STUDENTS SORTED BY ROLL NUMBER")
             for student in sorted_students:
                 print(
                     student["rollno"],
@@ -474,20 +465,14 @@ while True:
                     "|",
                     student["grade"]
                 )
-
         elif sort_choice == "5":
-
             passed_students = []
-
             for student in students:
                 if float(student["marks"]) >= PASSING_MARKS:
                     passed_students.append(student)
-
-            print("\n===== PASSED STUDENTS =====")
-
+            print("\n PASSED STUDENTS")
             if len(passed_students) == 0:
                 print("❌ No passed students.")
-
             else:
                 for student in passed_students:
                     print(
@@ -501,16 +486,12 @@ while True:
                         "|",
                         student["grade"]
                     )
-
         elif sort_choice == "6":
-
             failed_students = []
-
             for student in students:
                 if float(student["marks"]) < PASSING_MARKS:
                     failed_students.append(student)
-
-            print("\n===== FAILED STUDENTS =====")
+            print("\n FAILED STUDENTS ")
 
             if len(failed_students) == 0:
                 print("❌ No failed students.")
@@ -528,25 +509,18 @@ while True:
                         "|",
                         student["grade"]
                     )
-
         elif sort_choice == "7":
             continue
-
         else:
             print("❌ Invalid choice.")
-
-    
     elif choice == "12":
-
         export_to_excel(students, student_file)
     elif choice == "13":
-
         if len(students) == 0:
             print("❌ No student data available.")
             continue
         filename = student_file.replace(".csv", "_report.pdf")
         pdf = SimpleDocTemplate(filename)
-
         elements = []
         styles = getSampleStyleSheet()
         title_style = styles["Title"]
@@ -555,90 +529,60 @@ while True:
         subtitle_style = styles["Heading2"]
         subtitle_style.alignment = TA_CENTER
         subtitle_style.textColor = colors.HexColor("#6B7280")
-
         elements.append(
             Paragraph("<b>STUDENT MANAGEMENT SYSTEM</b>", title_style)
         )
-
-        elements.append(
-            Paragraph("Student Performance Report", subtitle_style)
-        )
-
-        
-
+        elements.append( Paragraph("Student Performance Report", subtitle_style))
         marks_list = [float(student["marks"]) for student in students]
-
         total_students = len(students)
         average_marks = sum(marks_list) / total_students
         highest_marks = max(marks_list)
         lowest_marks = min(marks_list)
-
         passed = sum(1 for marks in marks_list if marks >= 50)
         failed = total_students - passed
-
         summary_title = styles["Heading2"]
         summary_title.alignment = TA_CENTER
         summary_title.textColor = colors.HexColor("#1F3A5F")
-
         elements.append(
             Paragraph("REPORT SUMMARY", summary_title)
         )
-
         elements.append(Spacer(1, 10))
-
         summary_data = [
             ["Total Students", "Average Marks", "Highest Marks"],
             [str(total_students),
              f"{average_marks:.2f}",
              f"{highest_marks:.0f}"],
-
             ["Lowest Marks", "Passed", "Failed"],
             [f"{lowest_marks:.0f}",
              str(passed),
              str(failed)]
         ]
-
         summary_table = Table(
             summary_data,
             colWidths=[150, 150, 150]
         )
-
         summary_table.setStyle(TableStyle([
-
             ('BACKGROUND', (0, 0), (-1, 0), '#EAF0F6'),
             ('BACKGROUND', (0, 2), (-1, 2), '#EAF0F6'),
-
             ('TEXTCOLOR', (0, 0), (-1, -1), '#1F2937'),
-
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
             ('FONTNAME', (0, 2), (-1, 2), 'Helvetica-Bold'),
-
             ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
             ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-
             ('TOPPADDING', (0, 0), (-1, -1), 8),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
-
             ('GRID', (0, 0), (-1, -1), 0.5, '#E5E7EB'),
-
         ]))
-
         elements.append(summary_table)
-
         elements.append(Spacer(1, 20))
-       
         top_student = max(students, key=lambda student: float(student["marks"]))
-
         top_title = styles["Heading2"]
         top_title.alignment = TA_CENTER
         top_title.textColor = colors.HexColor("#1F3A5F")
-
         elements.append(
             Paragraph("TOP PERFORMER", top_title)
         )
-
         elements.append(Spacer(1, 8))
-
         top_data = [
             ["Name", "Subject", "Marks", "Grade"],
             [
@@ -648,32 +592,23 @@ while True:
                 top_student["grade"]
             ]
         ]
-
         top_table = Table(
             top_data,
             colWidths=[150, 150, 75, 75]
         )
-
         top_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, 0), '#EAF0F6'),
             ('TEXTCOLOR', (0, 0), (-1, 0), '#1F3A5F'),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-
             ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
             ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-
             ('TOPPADDING', (0, 0), (-1, -1), 8),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
-
             ('GRID', (0, 0), (-1, -1), 0.5, '#D1D5DB'),
         ]))
-
         elements.append(top_table)
-
         elements.append(Spacer(1, 20))
-
         data = [["Roll No", "Name", "Subject", "Marks", "Grade"]]
-
         for student in students:
             data.append([
                 student["rollno"],
@@ -682,46 +617,34 @@ while True:
                 student["marks"],
                 student["grade"]
             ])
-
         table = Table(data)
         table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, 0), '#1F3A5F'),
             ('TEXTCOLOR', (0, 0), (-1, 0), '#FFFFFF'),
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-
             ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
             ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-
             ('TOPPADDING', (0, 0), (-1, 0), 10),
             ('BOTTOMPADDING', (0, 0), (-1, 0), 10),
-
             ('TEXTCOLOR', (0, 1), (-1, -1), '#1F2937'),
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), ['#FFFFFF', '#F8FAFC']),
             ('GRID', (0, 0), (-1, -1), 0.3, '#E5E7EB'),
         ]))
-
         elements.append(table)
         elements.append(Paragraph("<br/><br/>", styles["Normal"]))
         now = datetime.now().strftime("%d %B %Y | %I:%M %p")
-
         date_style = styles["Normal"]
         date_style.alignment = TA_CENTER
         date_style.fontSize = 9
         date_style.textColor = colors.HexColor("#6B7280")
-
         elements.append(
             Paragraph(f"Generated on: {now}", date_style)
         )
-
         elements.append(Spacer(1, 18))
-
         pdf.build(elements)
         print(f"✅ PDF exported successfully! to {filename}")
-
     elif choice == "14":
-
         print("Thanks for using Student Management System.")
         break
-
     else:   
         print("❌ Invalid choice. Please try again.")

@@ -1,46 +1,34 @@
 from openpyxl import Workbook
 from openpyxl.styles import PatternFill, Font, Alignment
 from openpyxl.utils import get_column_letter
-
-
 def export_to_excel(students, student_file):
-    """
-    Export the current student list to an Excel file.
-    """
-
+    """ Export the current student list to an Excel file. """
     if len(students) == 0:
         print("❌ No students available.")
         return
-
     wb = Workbook()
     ws = wb.active
     ws.title = "Students"
-
     headers = ["Name", "Roll Number", "Subject", "Marks", "Grade"]
     ws.append(headers)
-
     header_fill = PatternFill(
         fill_type="solid",
         fgColor="2C3E50"
     )
-
     header_font = Font(
         bold=True,
         color="FFFFFF",
         size=12,
         name="Calibri"
     )
-
     header_alignment = Alignment(
         horizontal="center",
         vertical="center"
     )
-
     for cell in ws[1]:
         cell.fill = header_fill
         cell.font = header_font
         cell.alignment = header_alignment
-
     for student in students:
         ws.append([
             student["name"],

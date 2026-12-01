@@ -3,7 +3,6 @@ import customtkinter as ctk
 import sys,subprocess
 from tkinter import messagebox
 
-
 def save_student(name, roll, marks):
     with open("student.csv", "a", newline="") as file:
         writer = csv.writer(file)
