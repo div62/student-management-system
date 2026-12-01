@@ -41,16 +41,13 @@ def export_to_excel(students, student_file):
     for column in ws.columns:
         max_length = 0
         column_letter = get_column_letter(column[0].column)
-
         for cell in column:
             try:
                 if len(str(cell.value)) > max_length:
                     max_length = len(str(cell.value))
             except:
                 pass
-
         ws.column_dimensions[column_letter].width = max_length + 4
-
     ws.freeze_panes = "A2"
 
     excel_file = student_file.replace(".csv", ".xlsx")
